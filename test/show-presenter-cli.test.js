@@ -48,6 +48,9 @@ test("flipbook show serves Audience Player (/) and Presenter View (/announcer)",
     assert.match(audienceHtml, /id="grid-toggle"/);
     assert.match(audienceHtml, /href="\/announcer"/);
     assert.match(audienceHtml, /id="overview-grid"/);
+    assert.match(audienceHtml, /id="laser-dot"/);
+    assert.match(audienceHtml, /id="qa-toggle"/);
+    assert.match(audienceHtml, /id="qa-spotlight"/);
 
     const announcerRes = await fetch(`${instance.url}/announcer`);
     assert.equal(announcerRes.status, 200);
@@ -62,6 +65,9 @@ test("flipbook show serves Audience Player (/) and Presenter View (/announcer)",
     assert.match(announcerHtml, /id="notes-scale-down"/);
     assert.match(announcerHtml, /id="notes-scale-up"/);
     assert.match(announcerHtml, /id="slide-strip"/);
+    assert.match(announcerHtml, /id="laser-toggle"/);
+    assert.match(announcerHtml, /id="tab-qa"/);
+    assert.match(announcerHtml, /id="qa-panel"/);
 
     const apiRes = await fetch(`${instance.url}/api/presentation`);
     assert.equal(apiRes.status, 200);
