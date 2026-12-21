@@ -7,7 +7,7 @@ const [command, ...rest] = process.argv.slice(2);
 const hasPath = rest.length > 0 && !rest[0].startsWith("-");
 const inputPath = hasPath ? rest[0] : ".";
 const args = hasPath ? rest.slice(1) : rest;
-const EXPORT_FLAGS = ["--format", "--preset", "--output", "--duration", "--fps", "--transition", "--transition-duration"];
+const EXPORT_FLAGS = ["--format", "--preset", "--output", "--duration", "--fps", "--transition", "--transition-duration", "--name-pattern"];
 function option(name) {
   const index = args.indexOf(name);
   if (index < 0) return undefined;
@@ -39,7 +39,8 @@ try {
       duration: option("--duration"),
       fps: option("--fps"),
       transition: option("--transition"),
-      transitionDuration: option("--transition-duration")
+      transitionDuration: option("--transition-duration"),
+      namePattern: option("--name-pattern")
     });
   } else if (["--help", "-h", "help"].includes(command)) {
     console.log(`Flipbook MD
@@ -48,7 +49,7 @@ Usage:
   flipbook show [path]
   flipbook check [path]
   flipbook template add <name> --column <n> --row <n> --width <n> --height <n> --align start|center|end [--deck <path>]
-  flipbook export [path] [--format carousel|video] [--preset <preset>] [--output <dir-or-file>]
+  flipbook export [path] [--format carousel|video] [--preset <preset>] [--output <dir-or-file>] [--name-pattern <pattern>]
   flipbook export [path] --format video --duration <seconds> [--fps <n>] [--preset <preset>]
                   [--transition none|fade|slide] [--transition-duration <seconds>]
 

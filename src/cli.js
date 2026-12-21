@@ -100,7 +100,7 @@ export async function exportSlides(inputPath = ".", options = {}) {
   }
   const result = resolved.format === "video"
     ? await exportVideo(presentation, resolved)
-    : await exportCarousel(presentation, { preset: resolved.preset, outputDir: resolved.outputDir });
+    : await exportCarousel(presentation, { preset: resolved.preset, outputDir: resolved.outputDir, namePattern: resolved.namePattern });
   console.log("");
   if (result.format === "video") {
     console.log(`  Flipbook MD — exported a ${result.duration}s video`);
