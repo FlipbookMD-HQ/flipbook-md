@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import {
   addSavedTemplate,
+  checkExportDependencies,
   discoverPresentation,
   exportCarousel,
   exportVideo,
@@ -88,6 +89,10 @@ function flagValue(args, name) {
 export async function exportSlides(inputPath = ".", options = {}) {
   const presentation = await discoverPresentation(inputPath);
   const resolved = resolveExportOptions(await loadConfiguration(presentation.root), options);
+  const deps = await checkExportDependencies(resolved.format);
+  if (!deps.ok) {
+    throw new Error(`Missing export dependencies (${deps.missing.join(", ")}). Run: ${deps.installCommand}`);
+  }
   const result = resolved.format === "video"
     ? await exportVideo(presentation, resolved)
     : await exportCarousel(presentation, { preset: resolved.preset, outputDir: resolved.outputDir });
@@ -103,7 +108,14 @@ export async function exportSlides(inputPath = ".", options = {}) {
     console.log(`  Output: ${result.outputDir}`);
   }
   if (result.clipped?.length) {
-    console.log(`  Warning: slide(s) ${result.clipped.join(", ")} do not fit the ${result.preset} image and are cut off. Shorten them or pick a taller preset.`);
+    const details = result.clipped.map((entry) => {
+      if (typeof entry === "number") return `slide ${entry}`;
+      const el = entry.elements?.[0];
+      if (!el) return `slide ${entry.slide}`;
+      const label = el.text ? `${el.selector} "${el.text}"` : el.selector;
+      return `slide ${entry.slide} (${label}, +${el.overflowPx}px)`;
+    });
+    console.log(`  Warning: ${details.join("; ")} do not fit the ${result.preset} image and are cut off. Shorten them or pick a taller preset.`);
   }
   console.log("");
   return result;
