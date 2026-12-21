@@ -61,6 +61,7 @@ export async function templateAdd(args, deckDir = process.cwd()) {
   const width = flagValue(flags, "--width");
   const height = flagValue(flags, "--height");
   const align = flagValue(flags, "--align");
+  const deckOption = flagValue(flags, "--deck");
   if ([column, row, width, height, align].some((value) => value == null)) {
     throw new Error("flipbook template add requires --column, --row, --width, --height, and --align.");
   }
@@ -69,11 +70,15 @@ export async function templateAdd(args, deckDir = process.cwd()) {
     if (!/^\d+$/.test(value)) throw new Error(`flipbook template add: --${key} must be an integer.`);
     numbers[key] = Number(value);
   }
-  const result = await addSavedTemplate({ name, align, ...numbers }, deckDir);
+  const result = await addSavedTemplate({ name, align, ...numbers }, deckOption ?? deckDir);
+  if (deckOption && !result.deckFile) {
+    throw new Error(`No Flipbook deck found at "${deckOption}".`);
+  }
   console.log("");
   console.log(`  Flipbook MD — template ${result.placement.name}`);
   console.log(`  Library: ${result.libraryFile}`);
   if (result.deckFile) console.log(`  Deck: ${result.deckFile}`);
+  else console.log("  Warning: no deck found here, so templates.yml was not written. Pass --deck <path> or run inside a deck folder.");
   console.log("");
   return result;
 }

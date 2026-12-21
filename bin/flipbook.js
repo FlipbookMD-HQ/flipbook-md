@@ -47,7 +47,7 @@ try {
 Usage:
   flipbook show [path]
   flipbook check [path]
-  flipbook template add <name> --column <n> --row <n> --width <n> --height <n> --align start|center|end
+  flipbook template add <name> --column <n> --row <n> --width <n> --height <n> --align start|center|end [--deck <path>]
   flipbook export [path] [--format carousel|video] [--preset <preset>] [--output <dir-or-file>]
   flipbook export [path] --format video --duration <seconds> [--fps <n>] [--preset <preset>]
                   [--transition none|fade|slide] [--transition-duration <seconds>]
