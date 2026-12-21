@@ -171,7 +171,17 @@ A name that Flipbook does not know fails the load and names the slide. A deck ca
 flipbook template add quote --column 1 --row 2 --width 2 --height 1 --align start
 ```
 
-Run that command in the deck directory. It writes the `quote` key into `templates.yml` and saves the same fields as `~/Documents/flipbook/templates/quote.yml`. `show` and `export` read the deck file. They do not read the home folder. A slide then uses `<!-- template: quote -->`.
+Run that command in the deck directory (or pass `--deck <path>`). It writes the `quote` key into `templates.yml` and saves the same fields as `~/Documents/flipbook/templates/quote.yml`. `show` and `export` read the deck file. They do not read the home folder. A slide then uses `<!-- template: quote -->`.
+
+If you only want a CSS hook or a built-in layout without registering a 3×3 grid template, use per-slide comments:
+
+```markdown
+<!-- class: highlight -->
+<!-- layout: two-column -->
+```
+
+- `<!-- class: name -->` adds `name` to the slide container's `class` and `data-class` attribute in both `show` and `export` (no `templates.yml` needed).
+- `<!-- layout: name -->` sets `data-layout="name"` on the slide without a `group:`. Available layouts: `poster`, `list`, `topics`, `media`, `quote`, `callout`, `timeline`, `content`, `full-bleed`, and `two-column`.
 
 A template name may also include `_`. Names such as `marvel_content_character_cover` are valid. `flow`, `cover`, and `summary` stay reserved.
 
