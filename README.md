@@ -324,15 +324,19 @@ flipbook check examples/blueprint-talk
 
 `examples/blueprint-talk` is a five-slide deck that passes. Its cover uses `cover`, its conclusion uses `summary`, and three point slides sit between them.
 
-### Images and other files
+### Images, video, and other files
 
-Put images, PDF, audio, and video in `assets/` at the deck root. In a slide, path them from that root:
+Put images (up to 8 MB), MP4/WebM video clips (up to 64 MB), PDFs, and audio in `assets/` at the deck root. In a slide, path them from that root:
 
 ```markdown
 ![Query plan](assets/diagram.png)
 
+![Demo clip](assets/clip.mp4 "poster=assets/thumb.png")
+
 [Handout](assets/handout.pdf)
 ```
+
+MP4 and WebM files render as `<video muted loop playsinline autoplay>` (with an optional `"poster=…"` title) in `flipbook show`, pausing when you leave the slide and respecting `prefers-reduced-motion`. In `blueprint.yml`, video embeds count as kind `video` (`allow: [image, video]`).
 
 A path that starts with `./` is read next to that slide file. `https://` URLs stay as written. Flipbook serves these files with the deck and embeds images in exported PNGs. A file that resolves outside the deck is not served.
 
