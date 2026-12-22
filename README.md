@@ -539,6 +539,8 @@ Install ffmpeg and keep it on `PATH`. Chromium is still required, because each f
 flipbook export . --format video --duration 60 --transition fade --transition-duration 0.5
 ```
 
+Video exports are silent by default. Pass `--audio` (or set `export.audio: true` in `configuration.yml`) to include audio from embedded MP4/WebM clips. Audio is aligned to each slide's interval, slides without audio are padded with silence, and if multiple clips on the same slide have audio they are mixed together with ffmpeg `amix`. Overlays on slides with `border-radius` are masked to match the rounded corners.
+
 The same settings can live in `configuration.yml` at the deck root. Command-line flags override the file. A flag you leave out does not replace what the file says. An absent `configuration.yml` is not an error. A file that is not valid YAML, or a symlink that resolves outside the deck, stops `show`, `check`, and `export`.
 
 ```yaml
@@ -550,6 +552,7 @@ export:
   output: dist/video
   transition: fade
   transition_duration: 0.5
+  audio: false
 presentation:
   interval: 5
   transition: fade
