@@ -68,7 +68,7 @@ Export presets:
 ${Object.values(PRESETS).map((preset) => `  ${preset.label.padEnd(20)}${`${preset.width} × ${preset.height}`.padEnd(13)}${preset.use}`).join("\n")}
 
 Carousel and video export need Chromium. After npm install, run: npx playwright install chromium
-Video export also needs ffmpeg on PATH.`);
+Video export also needs ffmpeg on PATH (and animates GIF/MP4/WebM clips at their measured layout.json slots).`);
   } else throw new Error(`Unknown command: ${command}. Run "flipbook --help" for usage.`);
 } catch (error) {
   if (Array.isArray(error.violations)) console.error(error.violations.join("\n"));

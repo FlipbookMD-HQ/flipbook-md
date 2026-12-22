@@ -487,7 +487,9 @@ Export warns when a slide's content does not fit the image and is cut off, and n
 
 `--format` accepts `carousel` or `video`. The default format is `carousel`, the default preset is `instagram`, and the default output directory is `dist/carousel` for images or `dist/video` for an MP4.
 
-Each file is named in slide order using `{index}-{slug}` (for example `01-hello-world.png`, where `{slug}` comes from the slide title, not the deck title). Pass `--name-pattern "{index}"` (or set `export.name_pattern` in `configuration.yml`) for index-only names like `01.png`, `02.png` that stay stable when slide titles change. Supported placeholders are `{index}`, `{slug}`, and `{title}`. The folder also contains `README.txt`. Upload the images in numeric order, and check the platform’s current size and cropping rules before posting. Export leaves the source Markdown unchanged.
+Each file is named in slide order using `{index}-{slug}` (for example `01-hello-world.png`, where `{slug}` comes from the slide title, not the deck title). Pass `--name-pattern "{index}"` (or set `export.name_pattern` in `configuration.yml`) for index-only names like `01.png`, `02.png` that stay stable when slide titles change. Supported placeholders are `{index}`, `{slug}`, and `{title}`. The folder also contains `layout.json` (measured `img`/`video` rectangles in preset pixels) and `README.txt`. Upload the images in numeric order, and check the platform’s current size and cropping rules before posting. Export leaves the source Markdown unchanged.
+
+For video export (`--format video`), slides with GIF, MP4, or WebM clips animate at their measured `layout.json` slot (expanding the slide duration to fit longer clips, silent by default).
 
 `npm run export:instagram` exports `examples/system-design.slide.md` with the Instagram preset.
 
