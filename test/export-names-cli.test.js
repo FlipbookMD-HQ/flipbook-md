@@ -28,13 +28,13 @@ test("flipbook export --name-pattern '{index}' produces 01.png and configuration
   const res = run(["export", ".", "--name-pattern", "{index}", "--output", out], dir);
   assert.equal(res.status, 0, res.stderr);
   const files = (await fs.readdir(out)).sort();
-  assert.deepEqual(files, ["01.png", "02.png", "README.txt"]);
+  assert.deepEqual(files, ["01.png", "02.png", "README.txt", "layout.json"]);
 
   await fs.writeFile(path.join(dir, "configuration.yml"), "export:\n  name_pattern: \"{index}\"\n");
   const outCfg = path.join(dir, "dist-cfg");
   const resCfg = run(["export", ".", "--output", outCfg], dir);
   assert.equal(resCfg.status, 0, resCfg.stderr);
-  assert.deepEqual((await fs.readdir(outCfg)).sort(), ["01.png", "02.png", "README.txt"]);
+  assert.deepEqual((await fs.readdir(outCfg)).sort(), ["01.png", "02.png", "README.txt", "layout.json"]);
 
   const bad = run(["export", ".", "--name-pattern", "{bad}"], dir);
   assert.notEqual(bad.status, 0);
