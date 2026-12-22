@@ -106,6 +106,7 @@ export async function exportSlides(inputPath = ".", options = {}) {
     console.log(`  Flipbook MD — exported a ${result.duration}s video`);
     console.log(`  Format: ${result.preset} (${result.width} × ${result.height}), ${result.fps} fps`);
     if (result.transition !== "none") console.log(`  Transition: ${result.transition}, ${result.transitionDuration}s`);
+    if (result.audio) console.log("  Audio: enabled");
     console.log(`  Output: ${result.outputFile}`);
   } else {
     console.log(`  Flipbook MD — exported ${result.count} slide image(s)`);
