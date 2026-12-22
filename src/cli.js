@@ -112,6 +112,9 @@ export async function exportSlides(inputPath = ".", options = {}) {
     console.log(`  Format: ${result.preset} (${result.width} × ${result.height})`);
     console.log(`  Output: ${result.outputDir}`);
   }
+  if (result.files?.includes("layout.json")) {
+    console.log(`  Layout: ${result.outputDir}/layout.json`);
+  }
   if (result.clipped?.length) {
     const details = result.clipped.map((entry) => {
       if (typeof entry === "number") return `slide ${entry}`;
