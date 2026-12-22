@@ -284,6 +284,7 @@ Each type can set these rules. A `pages` step can override any of them except `t
 
 | Rule | Meaning |
 | --- | --- |
+| `like` | Inherit `template`, `allow`, `forbid`, `require`, `max_chars`, and `max_items` from another type. Any rule set on the child type overrides the parent. |
 | `template` | Grid placement the slide must use. A slide that sets none inherits it. |
 | `allow` | The only content kinds the slide may contain. |
 | `forbid` | Content kinds the slide may not contain. |
@@ -301,6 +302,28 @@ types:
   development:
     allow: [heading, paragraph, list]
     max_items: 5
+```
+
+To give a closing slide the same content rules as `cover` without repeating `cover` in `pages` or inheriting cover CSS, use `like: cover` with its own `template` (or a `<!-- class: ... -->` comment):
+
+```yaml
+pages:
+  - type: cover
+  - type: content
+    repeat:
+      min: 1
+      max: 10
+  - type: closing
+types:
+  cover:
+    template: cover
+    allow: [heading, paragraph]
+    max_chars: 140
+  content:
+    allow: [heading, paragraph, list]
+  closing:
+    like: cover
+    template: summary
 ```
 
 The page type of a directory slide is the `_<type>` suffix before `.slide.md`. `slides/01_cover.slide.md` is type `cover`. `nameofdeck_conclusion.slide.md` is type `conclusion`. `slides/01-intro.slide.md` has no type. When the filename and a comment disagree, the filename wins.
