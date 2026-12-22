@@ -25,8 +25,15 @@ function openBrowser(url) {
   }
 }
 
+function printWarnings(presentation) {
+  for (const warning of presentation.warnings ?? []) {
+    console.warn(`  Warning [${warning.code}]: ${warning.message}`);
+  }
+}
+
 export async function show(inputPath = ".") {
   const presentation = await discoverPresentation(inputPath);
+  printWarnings(presentation);
   const instance = await startServer(presentation);
   console.log("");
   console.log(`  Flipbook MD — ${presentation.title}`);
@@ -46,6 +53,7 @@ export async function show(inputPath = ".") {
 
 export async function check(inputPath = ".") {
   const presentation = await discoverPresentation(inputPath);
+  printWarnings(presentation);
   console.log("");
   if (!presentation.blueprint) console.log("  Flipbook MD — no blueprint");
   else console.log(`  Flipbook MD — ${presentation.slides.length} slide(s) match${presentation.group ? ` ${presentation.group}` : " the blueprint"}`);
@@ -93,6 +101,7 @@ function flagValue(args, name) {
 
 export async function exportSlides(inputPath = ".", options = {}) {
   const presentation = await discoverPresentation(inputPath);
+  printWarnings(presentation);
   const resolved = resolveExportOptions(await loadConfiguration(presentation.root), options);
   const deps = await checkExportDependencies(resolved.format);
   if (!deps.ok) {

@@ -199,7 +199,7 @@ slides:
   - slides/02_toc.slide.md
 ```
 
-`style` loads `~/Documents/flipbook/themes/<style>.css` when the deck has no `presentation.css`. `theme` is still the export backdrop (`midnight`, `light`, `paper`, or `forest`). A deck `templates.yml` or `blueprint.yml` replaces the group entries it defines.
+`style` loads `~/Documents/flipbook/themes/<style>.css` when the deck has no `presentation.css`. When both `style:` and `presentation.css` are present, `presentation.css` wins and Flipbook prints a warning. `theme` is still the export backdrop (`midnight`, `light`, `paper`, or `forest`). A deck `templates.yml` or `blueprint.yml` replaces the group entries it defines.
 
 The built-in Marvel kits are `marvel_content_character`, `marvel_content_guide`, `marvel_content_place`, and `marvel_content_item`. Each one uses the same four themes: `marvel-ultron`, `marvel-jarvis`, `marvel-herbie`, and `marvel-sentinel`.
 
@@ -346,7 +346,7 @@ A path that starts with `./` is read next to that slide file. `https://` URLs st
 
 ### Custom theme
 
-Place `presentation.css` next to `presentation.yml`, or in the same directory as a `.slide.md` file. Flipbook applies it to the slide surface in the browser and in exported images.
+Place `presentation.css` next to `presentation.yml`, or in the same directory as a `.slide.md` file. Flipbook applies it to the slide surface in the browser and in exported images. If `style:` is also set, `presentation.css` takes precedence over `style:` and Flipbook emits a warning.
 
 ```css
 :host {
