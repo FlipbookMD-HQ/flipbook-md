@@ -99,3 +99,39 @@ test("flipbook check passes the blueprint example and prints the match", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /5 slide\(s\) match the blueprint/);
 });
+
+test("flipbook check passes a cover + content + closing (like: cover) deck and enforces inherited rules", async () => fixture(async dir => {
+  const blueprint = `pages:
+  - type: cover
+  - type: content
+  - type: closing
+types:
+  cover:
+    template: cover
+    allow: [heading, paragraph]
+    max_chars: 100
+  content:
+    allow: [heading, paragraph, list]
+  closing:
+    like: cover
+    template: summary
+`;
+  await writeDeck(dir, {
+    "slides/01_cover.slide.md": "# Title\n\nSubtitle.\n",
+    "slides/02_content.slide.md": "# Body\n\n- point\n",
+    "slides/03_closing.slide.md": "<!-- class: closing -->\n# Thanks\n\nSee you.\n"
+  }, blueprint);
+
+  const ok = spawnSync(process.execPath, [bin, "check", dir], { encoding: "utf8" });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.match(ok.stdout, /3 slide\(s\) match the blueprint/);
+
+  await writeDeck(dir, {
+    "slides/01_cover.slide.md": "# Title\n\nSubtitle.\n",
+    "slides/02_content.slide.md": "# Body\n\n- point\n",
+    "slides/03_closing.slide.md": `# Thanks\n\n${"a".repeat(100)}\n`
+  }, blueprint);
+  const fail = spawnSync(process.execPath, [bin, "check", dir], { encoding: "utf8" });
+  assert.equal(fail.status, 1);
+  assert.match(fail.stderr, /maximum is 100/);
+}));
