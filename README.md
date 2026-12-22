@@ -110,6 +110,8 @@ Markdown becomes a slide.
 flipbook show intro.slide.md
 ```
 
+Flipbook follows CommonMark emphasis rules: when a closing `*` or `**` is followed immediately by a letter (for example `*(re)*criar`), it is not right-flanking and stays literal. Write `*(re)criar*`, `**(re)criar**`, or `<em>(re)</em>criar` instead.
+
 ### Directory
 
 Use one Markdown file per slide and list those files in `presentation.yml`.
