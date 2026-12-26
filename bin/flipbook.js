@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { show, exportSlides, check, templateAdd } from "../src/cli.js";
+import { isCompanion, runCompanion } from "../src/companion.js";
 import { PRESETS } from "@flipbook-md/core";
 
 const [command, ...rest] = process.argv.slice(2);
@@ -23,7 +24,9 @@ function rejectUnknownFlags(known) {
   if (unknown) throw new Error(`Unknown option: ${unknown}. Run "flipbook --help" for usage.`);
 }
 try {
-  if (!command || command === "show") {
+  if (isCompanion(command)) {
+    process.exitCode = await runCompanion(command, rest);
+  } else if (!command || command === "show") {
     await show(command ? inputPath : ".");
   } else if (command === "check") {
     await check(inputPath);
