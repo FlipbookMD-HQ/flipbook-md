@@ -6,7 +6,8 @@ const require = createRequire(import.meta.url);
 
 /** Optional packages that add a command group. Each exports `main(args)` from `./cli`. */
 const COMPANIONS = {
-  motion: { name: "Flipbook Motion", package: "@flipbook-md/motion" }
+  motion: { name: "Flipbook Motion", package: "@flipbook-md/motion" },
+  score: { name: "Flipbook Score", package: "@flipbook-md/score" }
 };
 
 export const isCompanion = (command) => Object.hasOwn(COMPANIONS, command);
