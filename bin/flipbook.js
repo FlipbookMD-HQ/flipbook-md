@@ -57,6 +57,16 @@ Usage:
   flipbook export [path] --format video --duration <seconds> [--fps <n>] [--preset <preset>]
                   [--transition none|fade|slide] [--transition-duration <seconds>] [--audio]
 
+Music and animation (optional packages, Node.js 22 or newer):
+  flipbook score check [path]       Check a score
+  flipbook score export [path]      Make the music and its timing
+  flipbook motion new <folder>      Create a video project
+  flipbook motion check [path]      Check a video project
+  flipbook motion preview [path]    Play it in the browser
+  flipbook motion export [path]     Export vertical and horizontal videos
+  Install them with: npm install -g @flipbook-md/score @flipbook-md/motion
+  For every option, run: flipbook score --help, or flipbook motion --help
+
 A flag you omit is read from configuration.yml in the deck. Video duration is the whole MP4, in seconds.
 
 Examples:
