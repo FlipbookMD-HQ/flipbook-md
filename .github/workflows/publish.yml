@@ -61,6 +61,10 @@ jobs:
         if: steps.version.outputs.publish == 'true'
         run: npm test
 
+      - name: Run Score and Motion from npm
+        if: steps.version.outputs.publish == 'true'
+        run: npm run test:companions
+
       - name: Publish
         if: steps.version.outputs.publish == 'true'
         run: npm publish --access public
