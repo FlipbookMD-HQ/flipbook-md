@@ -1,6 +1,6 @@
 {
   "name": "flipbook-md",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Turn Markdown files into browser-based slide presentations and social carousel images. The flipbook CLI, built on @flipbook-md/core.",
   "keywords": [
     "cli",
@@ -40,13 +40,14 @@
   "scripts": {
     "start": "node ./bin/flipbook.js show ./examples/database-indexes-project",
     "test": "node --test",
+    "test:companions": "node scripts/check-companions.mjs",
     "export:instagram": "node ./bin/flipbook.js export ./examples/system-design.slide.md --preset instagram"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "@flipbook-md/core": "~0.24.0"
+    "@flipbook-md/core": "~0.24.1"
   },
   "devDependencies": {
     "yaml": "^2.7.0"

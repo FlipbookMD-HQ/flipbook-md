@@ -42,6 +42,10 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Run Score and Motion from npm
+        if: matrix.node != 20 # they need Node.js 22
+        run: npm run test:companions
+
   core-next:
     name: Test against core main (early warning)
     runs-on: ubuntu-latest
