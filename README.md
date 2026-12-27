@@ -71,6 +71,8 @@ node bin/flipbook.js show .
 | `flipbook check [path]` | Checks an optional `blueprint.yml`. Exits 0 when that file is absent or the deck passes. Exits 1 when a rule fails. |
 | `flipbook template add <name> --column <n> --row <n> --width <n> --height <n> --align start\|center\|end` | Saves one grid placement into the deck and into `~/Documents/flipbook/templates/`. |
 | `flipbook export [path]` | Writes one PNG per slide, or an MP4 when the format is `video`. |
+| `flipbook score check\|export [path]` | Checks a score, or makes music from it. See [Music and animation](#music-and-animation). |
+| `flipbook motion new\|check\|preview\|export [path]` | Creates, checks, plays, or exports an animated video. |
 | `flipbook --help` | Prints usage. |
 
 Omit `path` to use the current directory. `show`, `check`, and `export` accept:
@@ -564,6 +566,28 @@ presentation:
 `presentation.interval` is the Play button's hold for each slide, in seconds. It does not change the video. The default is 5. The value must be greater than 0 and at most 600.
 
 `flipbook export .` with that file writes the video. `flipbook export . --duration 30` keeps the file's preset and uses 30 seconds. A top-level `format`, `duration`, `preset`, `fps`, or `output` is used only when `export` does not set that field. A top-level `transition` or `transition_duration` sets both the player and the video, unless `presentation` or `export` sets its own.
+
+## Music and animation
+
+Two optional packages add commands to `flipbook`. They need Node.js 22 or newer.
+
+```sh
+npm install -g @flipbook-md/score @flipbook-md/motion
+```
+
+- **[Flipbook Score](https://github.com/FlipbookMD-HQ/flipbook-score)** makes music from mathematical rules.
+- **[Flipbook Motion](https://github.com/FlipbookMD-HQ/flipbook-motion)** animates 2D and 3D scenes that follow the music, and exports vertical and horizontal videos.
+
+```sh
+flipbook motion new my-video        # a working example, with its music
+flipbook motion check my-video
+flipbook motion preview my-video    # plays in the browser, with sound
+flipbook score check my-video       # after you change the music
+flipbook score export my-video
+flipbook motion export my-video     # MP4 videos in my-video/build
+```
+
+Copy a video into a deck's `assets/` folder to [show it in a slide](#images-video-and-other-files). To keep its sound, [export the deck as a video](#export-a-video) with `--audio`.
 
 ## Development
 
