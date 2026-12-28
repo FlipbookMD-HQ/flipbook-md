@@ -72,7 +72,7 @@ test("an old Node.js is explained before the package loads", (t) => {
 test("help shows every Score and Motion command and how to install them", () => {
   const { status, stdout } = flipbook(["--help"]);
   assert.equal(status, 0);
-  for (const command of ["score check", "score export", "motion new", "motion check", "motion preview", "motion export"]) {
+  for (const command of ["score new", "score check", "score export", "motion new", "motion check", "motion preview", "motion export"]) {
     assert.ok(stdout.includes(`flipbook ${command}`), command);
   }
   assert.ok(stdout.includes("npm install -g @flipbook-md/score @flipbook-md/motion"));

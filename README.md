@@ -71,7 +71,7 @@ node bin/flipbook.js show .
 | `flipbook check [path]` | Checks an optional `blueprint.yml`. Exits 0 when that file is absent or the deck passes. Exits 1 when a rule fails. |
 | `flipbook template add <name> --column <n> --row <n> --width <n> --height <n> --align start\|center\|end` | Saves one grid placement into the deck and into `~/Documents/flipbook/templates/`. |
 | `flipbook export [path]` | Writes one PNG per slide, or an MP4 when the format is `video`. |
-| `flipbook score check\|export [path]` | Checks a score, or makes music from it. See [Music and animation](#music-and-animation). |
+| `flipbook score new\|check\|export [path]` | Creates a song, checks it, or makes music from it. See [Music and animation](#music-and-animation). |
 | `flipbook motion new\|check\|preview\|export [path]` | Creates, checks, plays, or exports an animated video. |
 | `flipbook --help` | Prints usage. |
 
@@ -585,6 +585,19 @@ flipbook motion preview my-video    # plays in the browser, with sound
 flipbook score check my-video       # after you change the music
 flipbook score export my-video
 flipbook motion export my-video     # MP4 videos in my-video/build
+```
+
+To make only music, without a video, start with a song:
+
+```sh
+flipbook score new my-song          # needs Flipbook Score 0.3.0 or newer
+flipbook score export my-song       # track.wav, track.mid and beats.json in my-song/build
+```
+
+The CLI does not update these packages by itself. To get the newest version of Score, install it again. `npm ls -g @flipbook-md/score` shows the version you have.
+
+```sh
+npm install -g @flipbook-md/score@latest
 ```
 
 Copy a video into a deck's `assets/` folder to [show it in a slide](#images-video-and-other-files). To keep its sound, [export the deck as a video](#export-a-video) with `--audio`.
