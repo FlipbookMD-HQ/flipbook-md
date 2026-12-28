@@ -1,4 +1,5 @@
-// Installs this CLI with Score and Motion from npm in an empty folder, and makes a video as a new user would.
+// Installs this CLI with Score and Motion from npm in an empty folder, and makes a song and a video as a new user would.
+// FLIPBOOK_SCORE can name a packed Score (.tgz) to check it before it is published.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,8 +23,13 @@ try {
   writeFileSync(path.join(dir, "package.json"), '{"private":true}\n');
   run("npm", [
     "install", "--no-audit", "--no-fund", `./flipbook-md-${version}.tgz`,
-    "@flipbook-md/score@^0.1.0", "@flipbook-md/motion@^0.1.0", `playwright@${playwright}`
+    process.env.FLIPBOOK_SCORE ?? "@flipbook-md/score@^0.3.0", "@flipbook-md/motion@^0.1.0", `playwright@${playwright}`
   ]);
+  flipbook("score", "new", "my-song", "--title", "My song");
+  flipbook("score", "export", "my-song");
+  for (const file of ["track.wav", "track.mid", "beats.json"]) {
+    if (!statSync(path.join(dir, "my-song/build", file)).size) throw new Error(`${file} is empty`);
+  }
   flipbook("motion", "new", "my-video");
   flipbook("score", "check", "my-video");
   flipbook("score", "export", "my-video");
@@ -34,7 +40,7 @@ try {
   flipbook("export", "talk.slide.md", "--format", "video", "--duration", "2", "--fps", "5", "--audio", "--output", "deck.mp4");
   const streams = run("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", "deck.mp4"]);
   if (!streams.includes("video") || !streams.includes("audio")) throw new Error(`The deck video has only: ${streams}`);
-  console.log("Score and Motion from npm work with this CLI.");
+  console.log("Score and Motion work with this CLI.");
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
