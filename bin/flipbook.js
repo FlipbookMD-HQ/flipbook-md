@@ -58,6 +58,7 @@ Usage:
                   [--transition none|fade|slide] [--transition-duration <seconds>] [--audio]
 
 Music and animation (optional packages, Node.js 22 or newer):
+  flipbook score new <folder>       Create a song that already plays
   flipbook score check [path]       Check a score
   flipbook score export [path]      Make the music and its timing
   flipbook motion new <folder>      Create a video project
